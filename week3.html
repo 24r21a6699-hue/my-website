@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Chat Module</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #eef2f7;
+            padding: 30px;
+        }
+        .chat-container {
+            width: 400px;
+            margin: 20px auto;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .chat-header {
+            background: #2563eb;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            position: relative;
+        }
+        .chat-header h2 {
+            position: relative;
+            left: 5px;
+        }
+        .chat-header span {
+            font-size: 13px;
+        }
+        .chat-box {
+            height: 350px;
+            padding: 15px;
+            overflow-y: auto;
+            background: #f8fafc;
+        }
+        .message {
+            padding: 10px 15px;
+            margin: 10px 0;
+            border-radius: 10px;
+            max-width: 80%;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        .user {
+            background: #2563eb;
+            color: white;
+            margin-left: auto;
+        }
+        .bot {
+            background: #e2e8f0;
+            color: black;
+            margin-right: auto;
+        }
+        .chat-input {
+            display: flex;
+            padding: 12px;
+            gap: 8px;
+        }
+        .chat-input input {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+        .chat-input button {
+            padding: 12px 18px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        .chat-input button:hover {
+            background: #1d4ed8;
+        }
+        .position-demo {
+            max-width: 600px;
+            margin: 40px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        .demo-area {
+            border: 2px dashed gray;
+            padding: 15px;
+            margin: 15px 0;
+            min-height: 100px;
+        }
+        .demo-box {
+            width: 130px;
+            padding: 12px;
+            text-align: center;
+            background: #93c5fd;
+            border: 1px solid blue;
+            margin: 5px;
+        }
+        .static-box {
+            position: static;
+        }
+        .relative-box {
+            position: relative;
+            left: 40px;
+            top: 10px;
+            background: lightgreen;
+        }
+        .absolute-area {
+            position: relative;
+            height: 130px;
+        }
+        .absolute-box {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: lightcoral;
+        }
+        @media (max-width: 450px) {
+            .chat-container {
+                width: 100%;
+            }
+            body {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="chat-container">
+        <div class="chat-header">
+            <h2>AI Assistant</h2>
+            <span>● Online</span>
+        </div>
+        <div class="chat-box" id="chatBox">
+            <div class="message bot">
+                Hello! Welcome to AI Assistant.
+                How can I help you today?
+            </div>
+        </div>
+        <div class="chat-input">
+            <input
+                type="text"
+                id="userInput"
+                placeholder="Type your message...">
+            <button onclick="sendMessage()">Send</button>
+        </div>
+    </div>
+    <div class="position-demo">
+        <h2>CSS Positioning</h2>
+        <h3>1. Static Position</h3>
+        <p>Element stays in its normal position.</p>
+        <div class="demo-area">
+            <div class="demo-box static-box">
+                Static Box
+            </div>
+        </div>
+        <h3>2. Relative Position</h3>
+        <p>Element moves from its original position.</p>
+        <div class="demo-area">
+            <div class="demo-box relative-box">
+                Relative Box
+            </div>
+        </div>
+        <h3>3. Absolute Position</h3>
+        <p>Original position is not reserved.</p>
+        <div class="demo-area absolute-area">
+            <div class="demo-box">
+                Normal Box
+            </div>
+            <div class="demo-box absolute-box">
+                Absolute Box
+            </div>
+        </div>
+    </div>
+    <script>
+        function sendMessage() {
+            let input = document.getElementById("userInput");
+            let message = input.value.trim();
+            if (message === "") {
+                alert("Please enter a message!");
+                return;
+            }
+            addMessage(message, "user");
+            input.value = "";
+            setTimeout(function() {
+                let response = getBotResponse(message);
+                addMessage(response, "bot");
+            }, 700);
+        }
+        function addMessage(text, sender) {
+            let chatBox = document.getElementById("chatBox");
+            let messageDiv = document.createElement("div");
+            messageDiv.classList.add("message", sender);
+            messageDiv.textContent = text;
+            chatBox.appendChild(messageDiv);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+        function getBotResponse(message) {
+            let text = message.toLowerCase();
+            if (text.includes("hello") || text.includes("hi")) {
+                return "Vennela,How can I help u" ;
+            }
+            else if (text.includes("name")) {
+                return "I am your Vennela's Assistant!";
+            }
+            else if (text.includes("html")) {
+                return "HTML is used to create the structure of web pages.";
+            }
+            else if (text.includes("css")) {
+                return "CSS is used to style web pages.";
+            }
+            else if (text.includes("javascript")) {
+                return "JavaScript makes websites interactive.";
+            }
+            else if (text.includes("help")) {
+                return "Sure! Tell me what you need help with.";
+            }
+            else if (text.includes("bye")) {
+                return "Goodbye!Girlllllllllllll.";
+            }
+            else {
+                return "That's interesting! Can you tell me more?";
+
+            }
+        }
+        document.getElementById("userInput").addEventListener(
+            "keydown",
+            function(event) {
+                if (event.key === "Enter") {
+                    sendMessage();
+                }
+            }
+        );
+    </script>
+</body>
+</html>
